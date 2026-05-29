@@ -47,3 +47,21 @@ exports.getSessionByClass = async (req, res) => {
 
   res.json({ session });
 };
+
+exports.expireSession = async (req, res) => {
+  const { sessionId } = req.params;
+  const session = await Session.findById(sessionId);
+  if (!session) {
+    return res.status(404).json({ message: 'Session not found' });
+  }
+
+  const classDoc = await ClassModel.findById(session.classId);
+  if (!classDoc || classDoc.teacherId.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ message: 'Permission denied' });
+  }
+
+  session.expiresAt = new Date();
+  await session.save();
+
+  res.json({ session });
+};

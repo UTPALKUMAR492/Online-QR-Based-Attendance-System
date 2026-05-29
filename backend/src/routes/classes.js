@@ -19,5 +19,6 @@ router.post(
   classController.createClass
 );
 router.get('/:classId', classController.getClassDetails);
+router.get('/:classId/history', classController.getClassHistory);
 
 module.exports = router;

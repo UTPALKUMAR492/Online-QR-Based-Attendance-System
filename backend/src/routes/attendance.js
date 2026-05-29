@@ -13,5 +13,7 @@ router.post(
 );
 
 router.get('/session/:sessionId/count', attendanceController.getSessionAttendanceCount);
+router.get('/session/:sessionId/list', attendanceController.getSessionAttendanceList);
+router.get('/session/:sessionId/stream', attendanceController.streamSessionEvents);
 
 module.exports = router;

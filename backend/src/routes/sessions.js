@@ -14,5 +14,6 @@ router.post(
   sessionController.createSession
 );
 router.get('/class/:classId', sessionController.getSessionByClass);
+router.patch('/:sessionId/expire', sessionController.expireSession);
 
 module.exports = router;
